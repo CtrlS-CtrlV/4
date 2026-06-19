@@ -1,0 +1,66 @@
+using System;
+
+abstract class Document
+{
+    public abstract void Print();
+
+    public void PrepareForPrinting()
+    {
+        Console.WriteLine("Підгот док до друку...");
+        Print();
+    }
+}
+
+class PDFDocument : Document
+{
+    public override void Print()
+    {
+        Console.WriteLine("Друк PDF документ.");
+    }
+}
+
+class WordDocument : Document
+{
+    public override void Print()
+    {
+        Console.WriteLine("Друкує Word документ.");
+    }
+}
+
+class ExcelDocument : Document
+{
+    public override void Print()
+    {
+        Console.WriteLine("Друкується Excel таблиця.");
+    }
+}
+
+class DocumentFactory
+{
+    public static Document CreateDocument(string type)
+    {
+        switch (type.ToLower())
+        {
+            case "pdf":
+                return new PDFDocument();
+            case "word":
+                return new WordDocument();
+            case "excel":
+                return new ExcelDocument();
+            default:
+                throw new ArgumentException("Невідомий документ");
+        }
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Document doc1 = DocumentFactory.CreateDocument("pdf");
+        doc1.PrepareForPrinting();
+
+        Document doc2 = DocumentFactory.CreateDocument("word");
+        doc2.PrepareForPrinting();
+    }
+}
